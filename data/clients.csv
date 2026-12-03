@@ -1,0 +1,121 @@
+client_id,first_name,last_name,email,country,risk_profile,registration_date
+1,Adaeze,Eze,adaeze.eze.001@example.com,Canada,Moderate,2023-02-08
+2,Oliver,Weber,oliver.weber.002@example.com,United States,Moderate,2024-04-19
+3,Benjamin,Thomas,benjamin.thomas.003@example.com,United States,Moderate,2024-06-24
+4,Liam,Bello,liam.bello.004@example.com,Germany,Moderate,2022-06-21
+5,Fatima,Turner,fatima.turner.005@example.com,Switzerland,Moderate,2022-04-02
+6,Emma,Martin,emma.martin.006@example.com,United States,Moderate,2024-05-08
+7,Isabella,Moreau,isabella.moreau.007@example.com,United States,Conservative,2023-10-30
+8,Hannah,Fischer,hannah.fischer.008@example.com,United States,Conservative,2023-10-28
+9,Ifeoma,Fischer,ifeoma.fischer.009@example.com,France,Moderate,2022-04-17
+10,Henry,Robinson,henry.robinson.010@example.com,France,Conservative,2023-10-13
+11,Chloe,Roy,chloe.roy.011@example.com,United Kingdom,Moderate,2024-01-26
+12,Daniel,Nguyen,daniel.nguyen.012@example.com,United Kingdom,Moderate,2022-03-27
+13,Sophia,Lee,sophia.lee.013@example.com,United Kingdom,Aggressive,2022-05-08
+14,Samuel,Roy,samuel.roy.014@example.com,United Kingdom,Conservative,2023-04-05
+15,Daniel,Eze,daniel.eze.015@example.com,France,Moderate,2022-12-26
+16,Gabriel,Hall,gabriel.hall.016@example.com,Canada,Moderate,2024-06-05
+17,Michael,Wright,michael.wright.017@example.com,Netherlands,Moderate,2024-09-18
+18,James,Robinson,james.robinson.018@example.com,Switzerland,Moderate,2024-08-03
+19,Hannah,Fischer,hannah.fischer.019@example.com,Netherlands,Moderate,2024-11-21
+20,Alexander,Robinson,alexander.robinson.020@example.com,United States,Conservative,2023-02-13
+21,Henry,Roy,henry.roy.021@example.com,United States,Conservative,2022-04-26
+22,Fatima,Robinson,fatima.robinson.022@example.com,Switzerland,Moderate,2024-12-06
+23,Isabella,Schneider,isabella.schneider.023@example.com,United Kingdom,Conservative,2024-06-19
+24,Tunde,King,tunde.king.024@example.com,United States,Aggressive,2022-02-23
+25,Hannah,King,hannah.king.025@example.com,Germany,Moderate,2024-11-02
+26,David,Hill,david.hill.026@example.com,United States,Aggressive,2023-01-30
+27,Alexander,Turner,alexander.turner.027@example.com,Canada,Conservative,2024-02-09
+28,Chloe,Schneider,chloe.schneider.028@example.com,France,Moderate,2024-03-05
+29,Chloe,Taylor,chloe.taylor.029@example.com,Germany,Conservative,2024-06-03
+30,Ava,Garcia,ava.garcia.030@example.com,France,Conservative,2022-10-01
+31,Maximilian,Smith,maximilian.smith.031@example.com,Germany,Moderate,2022-07-20
+32,Mia,Johnson,mia.johnson.032@example.com,Germany,Moderate,2025-07-12
+33,Henry,Müller,henry.müller.033@example.com,Netherlands,Conservative,2022-05-11
+34,Mia,Clark,mia.clark.034@example.com,United Kingdom,Moderate,2023-02-24
+35,Michael,Wilson,michael.wilson.035@example.com,United Kingdom,Moderate,2024-12-28
+36,Charlotte,Smith,charlotte.smith.036@example.com,United States,Conservative,2025-07-28
+37,Amelia,Eze,amelia.eze.037@example.com,France,Conservative,2024-09-12
+38,Amelia,Dubois,amelia.dubois.038@example.com,Switzerland,Conservative,2025-01-18
+39,Emma,Smith,emma.smith.039@example.com,Canada,Aggressive,2024-03-21
+40,Benjamin,Lee,benjamin.lee.040@example.com,Germany,Conservative,2024-04-05
+41,Emily,Adeyemi,emily.adeyemi.041@example.com,Canada,Conservative,2025-03-11
+42,Ifeoma,Garcia,ifeoma.garcia.042@example.com,United Kingdom,Moderate,2023-08-29
+43,Grace,Dubois,grace.dubois.043@example.com,Canada,Aggressive,2024-06-17
+44,Benjamin,Lewis,benjamin.lewis.044@example.com,United Kingdom,Moderate,2025-07-30
+45,Hannah,Lee,hannah.lee.045@example.com,Canada,Conservative,2022-04-28
+46,Emma,Anderson,emma.anderson.046@example.com,Nigeria,Moderate,2024-06-07
+47,Sophie,Müller,sophie.müller.047@example.com,United Kingdom,Moderate,2025-05-05
+48,Ethan,Scott,ethan.scott.048@example.com,United States,Aggressive,2024-09-10
+49,Amelia,Hill,amelia.hill.049@example.com,France,Moderate,2025-06-15
+50,Ella,Martin,ella.martin.050@example.com,United States,Moderate,2025-03-13
+51,Charlotte,Roy,charlotte.roy.051@example.com,United States,Moderate,2024-10-16
+52,David,Nguyen,david.nguyen.052@example.com,United Kingdom,Conservative,2024-04-08
+53,Amina,Lee,amina.lee.053@example.com,United States,Conservative,2022-07-02
+54,Tunde,Campbell,tunde.campbell.054@example.com,Netherlands,Moderate,2023-07-13
+55,David,Martin,david.martin.055@example.com,Germany,Moderate,2022-01-16
+56,Maximilian,Williams,maximilian.williams.056@example.com,United States,Moderate,2023-12-30
+57,Alexander,Turner,alexander.turner.057@example.com,Canada,Conservative,2023-09-16
+58,Nora,Adeyemi,nora.adeyemi.058@example.com,France,Conservative,2025-03-29
+59,Sophia,Okafor,sophia.okafor.059@example.com,United Kingdom,Moderate,2024-05-18
+60,Alexander,Martin,alexander.martin.060@example.com,Netherlands,Aggressive,2024-04-01
+61,Noah,Roy,noah.roy.061@example.com,Canada,Moderate,2024-01-31
+62,Maximilian,Scott,maximilian.scott.062@example.com,United Kingdom,Moderate,2025-08-08
+63,Lucas,Taylor,lucas.taylor.063@example.com,United Kingdom,Moderate,2022-10-10
+64,Benjamin,Moreau,benjamin.moreau.064@example.com,Germany,Aggressive,2024-05-16
+65,Daniela,Wilson,daniela.wilson.065@example.com,United Kingdom,Moderate,2022-12-30
+66,Adaeze,Ibrahim,adaeze.ibrahim.066@example.com,Canada,Moderate,2025-04-25
+67,Maximilian,Campbell,maximilian.campbell.067@example.com,Canada,Moderate,2023-10-22
+68,Emma,Eze,emma.eze.068@example.com,United Kingdom,Conservative,2022-05-13
+69,Samuel,Taylor,samuel.taylor.069@example.com,Germany,Conservative,2022-03-20
+70,Noah,Scott,noah.scott.070@example.com,United Kingdom,Aggressive,2025-08-21
+71,Noah,Chen,noah.chen.071@example.com,Nigeria,Moderate,2023-08-31
+72,Tunde,Brown,tunde.brown.072@example.com,United Kingdom,Aggressive,2024-11-05
+73,Zara,King,zara.king.073@example.com,Germany,Moderate,2022-03-01
+74,Liam,Hill,liam.hill.074@example.com,Germany,Aggressive,2024-10-30
+75,Amelia,Taylor,amelia.taylor.075@example.com,United Kingdom,Conservative,2022-08-28
+76,Amir,Clark,amir.clark.076@example.com,Nigeria,Moderate,2023-07-19
+77,Tunde,Chen,tunde.chen.077@example.com,United Kingdom,Moderate,2024-09-07
+78,Daniela,Moreau,daniela.moreau.078@example.com,United Kingdom,Moderate,2023-12-20
+79,Fatima,Anderson,fatima.anderson.079@example.com,United States,Moderate,2022-05-17
+80,Amelia,Nguyen,amelia.nguyen.080@example.com,Canada,Moderate,2025-03-08
+81,Daniel,Allen,daniel.allen.081@example.com,United States,Aggressive,2024-11-23
+82,Henry,Turner,henry.turner.082@example.com,United States,Aggressive,2023-05-01
+83,Ethan,Clark,ethan.clark.083@example.com,United States,Conservative,2023-02-06
+84,Charlotte,Smith,charlotte.smith.084@example.com,Germany,Aggressive,2023-11-23
+85,Michael,Moreau,michael.moreau.085@example.com,United Kingdom,Conservative,2023-05-21
+86,Benjamin,Dubois,benjamin.dubois.086@example.com,United Kingdom,Aggressive,2023-11-20
+87,Hannah,Campbell,hannah.campbell.087@example.com,Nigeria,Moderate,2024-02-15
+88,Amir,Wright,amir.wright.088@example.com,Netherlands,Moderate,2025-09-25
+89,Zara,Bello,zara.bello.089@example.com,Nigeria,Moderate,2023-09-12
+90,Sophia,Roy,sophia.roy.090@example.com,Germany,Conservative,2024-02-12
+91,Leonie,Fischer,leonie.fischer.091@example.com,Germany,Conservative,2022-11-09
+92,Emma,Campbell,emma.campbell.092@example.com,Nigeria,Conservative,2023-10-07
+93,Ethan,Mensah,ethan.mensah.093@example.com,United States,Moderate,2025-01-23
+94,Nora,Chen,nora.chen.094@example.com,United Kingdom,Moderate,2023-07-27
+95,Ella,Scott,ella.scott.095@example.com,Germany,Moderate,2025-04-15
+96,Maximilian,Lee,maximilian.lee.096@example.com,United States,Moderate,2022-12-14
+97,James,Schneider,james.schneider.097@example.com,United Kingdom,Moderate,2023-10-22
+98,James,Allen,james.allen.098@example.com,Netherlands,Aggressive,2025-03-26
+99,Hannah,Walker,hannah.walker.099@example.com,France,Moderate,2024-03-31
+100,Adaeze,Williams,adaeze.williams.100@example.com,Nigeria,Conservative,2022-08-06
+101,Gabriel,Roy,gabriel.roy.101@example.com,United Kingdom,Aggressive,2023-08-20
+102,Amelia,Fischer,amelia.fischer.102@example.com,United Kingdom,Conservative,2022-01-21
+103,Charlotte,Fischer,charlotte.fischer.103@example.com,United Kingdom,Conservative,2024-08-05
+104,Hannah,Smith,hannah.smith.104@example.com,United Kingdom,Aggressive,2023-09-14
+105,Noah,Mensah,noah.mensah.105@example.com,France,Aggressive,2025-09-03
+106,Grace,Young,grace.young.106@example.com,United Kingdom,Aggressive,2025-04-09
+107,Chinedu,Ibrahim,chinedu.ibrahim.107@example.com,Germany,Moderate,2025-07-21
+108,Sophia,Taylor,sophia.taylor.108@example.com,Canada,Moderate,2024-10-04
+109,Amina,Weber,amina.weber.109@example.com,United Kingdom,Moderate,2025-03-29
+110,Nora,Campbell,nora.campbell.110@example.com,United States,Moderate,2025-01-10
+111,Liam,Young,liam.young.111@example.com,United States,Moderate,2025-07-23
+112,Charlotte,Dubois,charlotte.dubois.112@example.com,United States,Moderate,2022-10-23
+113,Olivia,Clark,olivia.clark.113@example.com,United States,Aggressive,2022-07-25
+114,Daniel,Dubois,daniel.dubois.114@example.com,Germany,Conservative,2023-03-20
+115,Olivia,Clark,olivia.clark.115@example.com,Switzerland,Moderate,2022-02-05
+116,Emily,Smith,emily.smith.116@example.com,United States,Conservative,2022-05-31
+117,Liam,Lee,liam.lee.117@example.com,Switzerland,Aggressive,2022-09-22
+118,Tunde,Müller,tunde.müller.118@example.com,Netherlands,Conservative,2025-09-27
+119,Daniel,Okafor,daniel.okafor.119@example.com,Germany,Moderate,2022-05-08
+120,Daniela,Bello,daniela.bello.120@example.com,Nigeria,Conservative,2024-01-21

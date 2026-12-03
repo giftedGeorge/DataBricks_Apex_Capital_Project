@@ -1,0 +1,41 @@
+stock_id,ticker_symbol,company_name,sector,stock_exchange,currency
+1,AAPL,Apple,Information Technology,NASDAQ,USD
+2,MSFT,Microsoft,Information Technology,NASDAQ,USD
+3,NVDA,NVIDIA,Information Technology,NASDAQ,USD
+4,GOOGL,Alphabet,Communication Services,NASDAQ,USD
+5,AMZN,Amazon,Consumer Discretionary,NASDAQ,USD
+6,META,Meta Platforms,Communication Services,NASDAQ,USD
+7,TSLA,Tesla,Consumer Discretionary,NASDAQ,USD
+8,JPM,JPMorgan Chase,Financials,NYSE,USD
+9,BAC,Bank of America,Financials,NYSE,USD
+10,GS,Goldman Sachs,Financials,NYSE,USD
+11,MS,Morgan Stanley,Financials,NYSE,USD
+12,V,Visa,Financials,NYSE,USD
+13,MA,Mastercard,Financials,NYSE,USD
+14,JNJ,Johnson & Johnson,Health Care,NYSE,USD
+15,UNH,UnitedHealth Group,Health Care,NYSE,USD
+16,PFE,Pfizer,Health Care,NYSE,USD
+17,ABBV,AbbVie,Health Care,NYSE,USD
+18,LLY,Eli Lilly,Health Care,NYSE,USD
+19,XOM,Exxon Mobil,Energy,NYSE,USD
+20,CVX,Chevron,Energy,NYSE,USD
+21,COP,ConocoPhillips,Energy,NYSE,USD
+22,WMT,Walmart,Consumer Staples,NYSE,USD
+23,COST,Costco Wholesale,Consumer Staples,NASDAQ,USD
+24,PG,Procter & Gamble,Consumer Staples,NYSE,USD
+25,KO,Coca-Cola,Consumer Staples,NYSE,USD
+26,PEP,PepsiCo,Consumer Staples,NASDAQ,USD
+27,HD,Home Depot,Consumer Discretionary,NYSE,USD
+28,MCD,McDonald’s,Consumer Discretionary,NYSE,USD
+29,DIS,Walt Disney,Communication Services,NYSE,USD
+30,NFLX,Netflix,Communication Services,NASDAQ,USD
+31,CRM,Salesforce,Information Technology,NYSE,USD
+32,ORCL,Oracle,Information Technology,NYSE,USD
+33,CSCO,Cisco Systems,Information Technology,NASDAQ,USD
+34,IBM,IBM,Information Technology,NYSE,USD
+35,CAT,Caterpillar,Industrials,NYSE,USD
+36,GE,GE Aerospace,Industrials,NYSE,USD
+37,BA,Boeing,Industrials,NYSE,USD
+38,UPS,United Parcel Service,Industrials,NYSE,USD
+39,NEE,NextEra Energy,Utilities,NYSE,USD
+40,DUK,Duke Energy,Utilities,NYSE,USD
