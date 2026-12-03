@@ -1,0 +1,618 @@
+{
+  "datasets": [
+    {
+      "name": "855220fb",
+      "displayName": "Sector Investment Share Analysis Dataset",
+      "queryLines": [
+        "--Question 3  Investment activity by sector (% share)\n",
+        "-- First calculate total BUY trade value for each sector.\n",
+        "WITH sector_totals AS (\n",
+        "    SELECT sector, SUM(trade_value_usd) AS total_buy_usd\n",
+        "    FROM madsc102_final.apex_capital.vw_portfolio_transactions\n",
+        "    WHERE transaction_type = 'BUY'\n",
+        "    GROUP BY sector\n",
+        ")\n",
+        "-- Divide each sector total by the sum across all sectors.\n",
+        "SELECT sector, ROUND(total_buy_usd, 2) AS total_buy_usd,\n",
+        "       ROUND(100.0 * total_buy_usd /\n",
+        "             SUM(total_buy_usd) OVER (), 2) AS share_pct\n",
+        "FROM sector_totals\n",
+        "ORDER BY total_buy_usd DESC;"
+      ]
+    },
+    {
+      "name": "5314378d",
+      "displayName": "Top Five Stocks by Highest Purchase Totals",
+      "queryLines": [
+        "--Question 1  Top five stocks by cumulative purchases\r\n",
+        "-- Sum all BUY trade values per stock and return the five largest totals.\r\n",
+        "SELECT ticker_symbol, company_name,\r\n",
+        "       ROUND(SUM(trade_value_usd), 2) AS total_buy_usd\r\n",
+        "FROM madsc102_final.apex_capital.vw_portfolio_transactions\r\n",
+        "WHERE transaction_type = 'BUY'\r\n",
+        "GROUP BY ticker_symbol, company_name\r\n",
+        "ORDER BY total_buy_usd DESC\r\n",
+        "LIMIT 5;"
+      ]
+    },
+    {
+      "name": "4aa769e0",
+      "displayName": "Top Clients Ranked by Total Purchase Amounts",
+      "queryLines": [
+        "--Question 2  Top five clients by cumulative purchases\r\n",
+        "-- Sum all BUY trade values per client and count portfolios with purchases.\r\n",
+        "SELECT client_id, client_name,\r\n",
+        "       COUNT(DISTINCT portfolio_id) AS portfolio_count,\r\n",
+        "       ROUND(SUM(trade_value_usd), 2) AS total_buy_usd\r\n",
+        "FROM madsc102_final.apex_capital.vw_portfolio_transactions\r\n",
+        "WHERE transaction_type = 'BUY'\r\n",
+        "GROUP BY client_id, client_name\r\n",
+        "ORDER BY total_buy_usd DESC\r\n",
+        "LIMIT 5;"
+      ]
+    },
+    {
+      "name": "e3b04b13",
+      "displayName": "Top Clients Ranked by Total Purchase Value and Portfolios",
+      "queryLines": [
+        "--Question 2  Top five clients by cumulative purchases\n",
+        "-- Sum all BUY trade values per client and count portfolios with purchases.\n",
+        "SELECT client_id, client_name,\n",
+        "       COUNT(DISTINCT portfolio_id) AS portfolio_count,\n",
+        "       ROUND(SUM(trade_value_usd), 2) AS total_buy_usd\n",
+        "FROM madsc102_final.apex_capital.vw_portfolio_transactions\n",
+        "WHERE transaction_type = 'BUY'\n",
+        "GROUP BY client_id, client_name\n",
+        "ORDER BY total_buy_usd DESC\n",
+        "LIMIT 5;\n"
+      ]
+    },
+    {
+      "name": "e3cc9bf9",
+      "displayName": "Sector Investment Share Distribution Summary",
+      "queryLines": [
+        "--Question 3  Investment activity by sector (% share)\n",
+        "-- First calculate total BUY trade value for each sector.\n",
+        "WITH sector_totals AS (\n",
+        "    SELECT sector, SUM(trade_value_usd) AS total_buy_usd\n",
+        "    FROM madsc102_final.apex_capital.vw_portfolio_transactions\n",
+        "    WHERE transaction_type = 'BUY'\n",
+        "    GROUP BY sector\n",
+        ")\n",
+        "-- Divide each sector total by the sum across all sectors.\n",
+        "SELECT sector, ROUND(total_buy_usd, 2) AS total_buy_usd,\n",
+        "       ROUND(100.0 * total_buy_usd /\n",
+        "             SUM(total_buy_usd) OVER (), 2) AS share_pct\n",
+        "FROM sector_totals\n",
+        "ORDER BY total_buy_usd DESC;"
+      ]
+    },
+    {
+      "name": "3ca1ea34",
+      "displayName": "Comprehensive buy transactions dataset",
+      "queryLines": [
+        "/*\r\n",
+        "SELECT\r\n",
+        "    transaction_date,\r\n",
+        "    YEAR(transaction_date) AS transaction_year,\r\n",
+        "    sector,\r\n",
+        "    ticker_symbol,\r\n",
+        "    company_name,\r\n",
+        "    client_id,\r\n",
+        "    client_name,\r\n",
+        "    trade_value_usd\r\n",
+        "FROM madsc102_final.apex_capital.vw_portfolio_transactions\r\n",
+        "WHERE transaction_type = 'BUY';\r\n",
+        "*/\r\n",
+        "\r\n",
+        "SELECT\r\n",
+        "    transaction_date,\r\n",
+        "    YEAR(transaction_date) AS transaction_year,\r\n",
+        "    sector,\r\n",
+        "    ticker_symbol,\r\n",
+        "    company_name,\r\n",
+        "    CONCAT(company_name, ' (', ticker_symbol, ')') AS stock_label,\r\n",
+        "    client_id,\r\n",
+        "    client_name,\r\n",
+        "    CONCAT(client_name, ' (', client_id, ')') AS client_label,\r\n",
+        "    trade_value_usd\r\n",
+        "FROM madsc102_final.apex_capital.vw_portfolio_transactions\r\n",
+        "WHERE transaction_type = 'BUY';"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "a2197549",
+      "displayName": "apex_capital_visuals",
+      "layout": [
+        {
+          "widget": {
+            "name": "0b0019fb",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "5314378d",
+                  "fields": [
+                    {
+                      "name": "total_buy_usd",
+                      "expression": "`total_buy_usd`"
+                    },
+                    {
+                      "name": "company_name",
+                      "expression": "`company_name`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Top 5 Stocks by total purchase",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "total_buy_usd",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "company_name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "08d1e30a",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e3b04b13",
+                  "fields": [
+                    {
+                      "name": "sum(total_buy_usd)",
+                      "expression": "SUM(`total_buy_usd`)"
+                    },
+                    {
+                      "name": "client_name",
+                      "expression": "`client_name`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Top clients by total amount invested",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 5
+                  }
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(total_buy_usd)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "client_name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "9b601bfe",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e3cc9bf9",
+                  "fields": [
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    },
+                    {
+                      "name": "total_buy_usd",
+                      "expression": "`total_buy_usd`"
+                    },
+                    {
+                      "name": "sum(share_pct)",
+                      "expression": "SUM(`share_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Purchase share percentage by sector",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "stack"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "total_buy_usd",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(share_pct)",
+                  "displayName": "share_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "sector",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 12,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "5f555db2",
+      "displayName": "Filter compliant visuals",
+      "layout": [
+        {
+          "widget": {
+            "name": "f3d152c0",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3ca1ea34",
+                  "fields": [
+                    {
+                      "name": "sum(trade_value_usd)",
+                      "expression": "SUM(`trade_value_usd`)"
+                    },
+                    {
+                      "name": "client_label",
+                      "expression": "`client_label`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(trade_value_usd)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "client_label",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "type": "number-of-categories",
+                      "number": 5
+                    },
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "7ecc3c45",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3ca1ea34",
+                  "fields": [
+                    {
+                      "name": "sum(trade_value_usd)",
+                      "expression": "SUM(`trade_value_usd`)"
+                    },
+                    {
+                      "name": "stock_label",
+                      "expression": "`stock_label`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(trade_value_usd)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "stock_label",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "type": "number-of-categories",
+                      "number": 5
+                    },
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "601f3b01",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3ca1ea34",
+                  "fields": [
+                    {
+                      "name": "sum(trade_value_usd)",
+                      "expression": "SUM(`trade_value_usd`)"
+                    },
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(trade_value_usd)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sector",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "2cc8a616",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "fe204b46",
+            "queries": [
+              {
+                "name": "dashboards/01f1ef2123d21ecdb7d84c1642bfe159/datasets/01f1ef2859e01a129b56c875df07aca6_transaction_year",
+                "query": {
+                  "datasetName": "3ca1ea34",
+                  "fields": [
+                    {
+                      "name": "transaction_year",
+                      "expression": "`transaction_year`"
+                    },
+                    {
+                      "name": "transaction_year_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "transaction_year",
+                    "queryName": "dashboards/01f1ef2123d21ecdb7d84c1642bfe159/datasets/01f1ef2859e01a129b56c875df07aca6_transaction_year"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "cc327a97",
+            "queries": [
+              {
+                "name": "dashboards/01f1ef2123d21ecdb7d84c1642bfe159/datasets/01f1ef2859e01a129b56c875df07aca6_sector",
+                "query": {
+                  "datasetName": "3ca1ea34",
+                  "fields": [
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    },
+                    {
+                      "name": "sector_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "sector",
+                    "queryName": "dashboards/01f1ef2123d21ecdb7d84c1642bfe159/datasets/01f1ef2859e01a129b56c875df07aca6_sector"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
