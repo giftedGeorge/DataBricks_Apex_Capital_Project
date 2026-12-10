@@ -29,6 +29,12 @@ The project covers the following activities:
 - Analysing investment transactions using Spark SQL.
 - Building an interactive dashboard with charts and filters for stock sectors and transaction years.
 
+Bonus: Automated Data Pipeline 
+A scheduled Databricks job was configured to automatically execute the Apex Capital data ingestion and cleaning notebook.
+The job uses serverless compute to read the source CSV files, clean and prepare the data using PySpark, and update the Delta tables.
+The automation was tested through a manual job execution, and the run status was verified in Databricks and via email notification upon failure.
+Since the project uses simulated datasets, the automation demonstrates scheduled data processing rather than real-time financial data collection.
+
 ### Project Outcome
 
 The completed project demonstrates an end-to-end data analytics workflow, from raw data ingestion to business analysis and visualisation. It shows how investment transaction data can be transformed into useful insights about client investment behaviour, stock popularity and sector-level investment activity.
